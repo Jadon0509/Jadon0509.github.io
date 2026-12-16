@@ -150,6 +150,18 @@ jobs:
                   page.locator('#tools button').click(timeout=4000)
                   assert 'Tracking source' in page.locator('#explain').inner_text()
                   page.locator('#findSkill').fill('')
+                  for i, key in enumerate(['Embedding','DeepSORT']):
+                      page.locator('#caseTabs button').nth(i).click()
+                      page.locator('#map6 button').nth(2).click()
+                      detail = page.locator('#detail6').inner_text()
+                      assert key in detail and 'undefined' not in detail, detail
+                  page.locator('#jobExamples button').first.click()
+                  assert '5 of 6' in page.locator('#result6').inner_text()
+                  assert 'Kubernetes' in page.locator('#break6').inner_text()
+                  page.locator('#clear6').click()
+                  assert page.locator('#analysis6').is_hidden()
+                  assert '29/30' in page.locator('#rank6').inner_text()
+                  assert page.locator('.qr6 svg').count()==2
                   page.locator('#theme').click()
                   page.locator('#question').fill('YOLO')
                   page.locator('#question').press('Enter')
