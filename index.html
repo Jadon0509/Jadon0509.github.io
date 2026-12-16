@@ -675,7 +675,7 @@ let active=0,step=0,timer=0;
 const map=el('map6'),play=el('play6'),buttons=id=>[...el(id).querySelectorAll('button')];
 function halt(){clearInterval(timer);timer=0;play.textContent=T('▶ Play flow','▶ चलाएँ')}
 function renderStep(j){
- step=j;let [name,txt]=studies[active][5][j];buttons('map6').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
+ step=j;let [name,txt]=studies[active][6][j];buttons('map6').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
  map.querySelectorAll('path').forEach((p,i)=>p.classList.toggle('pulse6',i===j&&j<5));
  let title=document.createElement('strong');title.textContent=(j+1)+' / 6　'+name;el('detail6').replaceChildren(title,txt);
  let box=map.parentElement,node=buttons('map6')[j];box.scrollLeft=node.offsetLeft+node.offsetWidth/2-box.clientWidth/2;
