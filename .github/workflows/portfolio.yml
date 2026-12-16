@@ -29,6 +29,8 @@ jobs:
           from xml.etree import ElementTree
           out=Path('public'); out.mkdir(exist_ok=True)
           html=Path('index.html').read_text()
+          linkedin='https://www.linkedin.com/in/harshit-singh-jadon-3132b3226'
+          assert html.count(linkedin)>=6 and 'linkedin.com/in/' not in html.replace(linkedin,'')
           ids=re.findall(r' id="([^"]+)"',html)
           assert len(set(ids))==len(ids) and set(re.findall(r'href="#([^"]+)"',html))<=set(ids)
           assert 'mailto:' not in html and 'tel:' not in html
@@ -64,7 +66,7 @@ jobs:
               assert Image.open(out/(demo+'.gif')).n_frames>=30
           import hashlib
           resume=Path('Harshit_Singh_Jadon_Resume.pdf').read_bytes()
-          assert hashlib.sha256(resume).hexdigest() == '80501a18c2b7f452d97031799e7d2645b9817c9d78a8b9f85b88ffd272529895'
+          assert hashlib.sha256(resume).hexdigest() == '13c7ec0bad6bf95da2878fbc843553819b12d51372b87269f1043963345308cd'
           (out/'Harshit-Singh-Jadon.pdf').write_bytes(resume)
           def github(path,data=None):
               request=http.Request('https://api.github.com/'+path,data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'HSJ-Portfolio'})
@@ -117,7 +119,7 @@ jobs:
           for y,s,txt,color in [(83,22,'AI ENGINEERING    /    CYBERSECURITY','#63eaff'),(170,100,'Harshit','#f3f6ff'),(274,92,'Singh Jadon','#9bbcff'),(433,27,'Machine learning   •   RAG   •   Secure APIs','#d9e0ff'),(525,22,'jadon0509.github.io','#9ef4ff')]:
               d.text((65,y),txt,fill=color,font=ImageFont.truetype('DejaVuSans-Bold.ttf',s))
           card.save(out/'share.png')
-          version=hashlib.sha256((html+json.dumps(public_rows)+snake).encode()).hexdigest()[:16]
+          version=hashlib.sha256((html+hashlib.sha256(resume).hexdigest()+json.dumps(public_rows)+snake).encode()).hexdigest()[:16]
           sw="""const version='hsj-VERSION';
           const files=['/','/index.html','/manifest.webmanifest','/projects.json','/recent.json','/icon-192.png','/icon-512.png','/snake.svg','/retrieval.gif','/Harshit-Singh-Jadon.pdf'];
           self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
@@ -142,6 +144,12 @@ jobs:
                   page.route('https://**/*',lambda route: route.abort())
                   page.goto(Path('public/index.html').resolve().as_uri())
                   assert page.locator('h1').count()==1
+                  page.locator('#switchViz').click()
+                  page.locator('#switchViz').click()
+                  page.locator('#findSkill').fill('DeepSORT')
+                  page.locator('#tools button').click(timeout=4000)
+                  assert 'Tracking source' in page.locator('#explain').inner_text()
+                  page.locator('#findSkill').fill('')
                   page.locator('#theme').click()
                   page.locator('#question').fill('YOLO')
                   page.locator('#question').press('Enter')
