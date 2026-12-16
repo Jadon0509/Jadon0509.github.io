@@ -47,13 +47,24 @@ nav{position:sticky;top:12px;background:var(--glass);border:1px solid var(--line
 #drawer{position:fixed;inset:auto 20px 20px auto;width:min(460px,calc(100vw - 28px));max-height:85dvh;background:var(--bg);padding:0;color:var(--fg);margin:0;border:1px solid var(--line);border-radius:23px;box-shadow:0 30px 90px #0008}#drawer::backdrop{background:#04061480;backdrop-filter:blur(4px)}#drawer #ask{padding:22px;border:0}#drawer h2{font-size:26px;margin:6px 0}#drawer p{font-size:14px}#drawer #answer{max-height:30dvh;padding:15px}#drawer #prompts{gap:6px}#drawer #prompts button{font-size:12px;padding:5px 10px}#closeChat{float:right;margin:12px;padding:5px 12px}#aiState{display:block;margin:8px 0 14px;color:var(--cyan);font-size:12px}#ask .model{margin-top:10px;padding:7px 12px;font-size:12px}#drawer[open] .quick{display:none}
 @media(max-width:990px){.links{gap:11px}.links a{font-size:12px}#skillbox{grid-template-columns:1fr 1.4fr}#tools{grid-template-columns:repeat(2,1fr)}#theme{min-width:65px}}
 @media(max-width:880px){nav{padding:10px 14px;top:7px}.hero h1{font-size:clamp(46px,11.4vw,83px)}.dashboard,#skillbox{grid-template-columns:1fr}.orbitbox{max-width:320px}#tools{grid-template-columns:repeat(3,1fr)}.hero{padding:30px 0}.visual{max-width:440px}.signalrow{grid-template-columns:1fr 1fr}.signalrow div:nth-child(3){border-left:0}.signalrow div{padding:12px}.hero .lead{font-size:22px}.dashboard{padding:16px}.links{background:var(--bg)}}
-@media(max-width:580px){#tools{grid-template-columns:1fr 1fr}.modebar button{padding:8px 13px;font-size:12px}.modebar{gap:0}.hero .lead{font-size:20px}.intro p{font-size:15px}.signalrow b{font-size:23px}#drawer{right:14px;bottom:14px}.hero .sub{font-size:10px}nav .talk{font-size:11px}nav{gap:7px;padding:7px 10px}.links a{font-size:14px}.orbicon{padding:6px}.orbicon .logo{width:26px;height:26px}.c1{top:5%}.c2{bottom:6%}.controls button{font-size:10px}.quick{right:12px;bottom:12px}#drawer #ask{padding:14px}#drawer #chat{position:sticky;bottom:0;background:var(--bg);padding:5px 0}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20fill%3D%22%23050816%22%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%2F%3E%3Cpath%20d%3D%22M24%204L42%2012V24Q40%2036%2024%2044Q8%2036%206%2024V12Z%22%20fill%3D%22%23233589%22%20stroke%3D%22%236de6ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2014V32M32%2014V32M16%2024L32%2020%22%20stroke%3D%22white%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E"></head><body><canvas id="stars" aria-hidden="true"></canvas><nav><a href="#top" class="mark" aria-label="Home"><svg viewBox="0 0 40 44" width="36" height="40" aria-hidden="true"><path d="M20 2L37 9V22Q34 36 20 42Q5 36 3 22V9Z" fill="#4456fa33" stroke="#7acfff" stroke-width="2"/><path d="M12 13V29M28 13V29M12 22L28 19" stroke="#acb9ff" stroke-width="3"/><circle cx="28" cy="13" r="3" fill="#5cffff"/></svg>HSJ<span>.</span></a><div class="links"><a href="#work">Projects</a><a href="#security">Security</a><a href="#stack">Tech stack</a><a href="#path">Experience</a></div><a class="talk" href="#ask">✦ Ask my CV</a><button id="theme" aria-label="Switch theme between Midnight, Violet and Light">Light</button><button id="menu" aria-expanded="false" aria-label="Navigation menu">☰</button></nav>
-<main id="top"><header class="hero"><div class="intro"><div class="modebar" role="group" aria-label="Portfolio mode"><button id="aiMode" aria-pressed="true">AI Mode</button><button id="cyberMode" aria-pressed="false">Cyber Mode</button></div>
+@media(max-width:580px){#tools{grid-template-columns:1fr 1fr}.modebar button{padding:8px 13px;font-size:12px}.modebar{gap:0}.hero .lead{font-size:20px}.intro p{font-size:15px}.signalrow b{font-size:23px}#drawer{right:14px;bottom:14px}.hero .sub{font-size:10px}nav .talk{font-size:11px}nav{gap:7px;padding:7px 10px}.links a{font-size:14px}.orbicon{padding:6px}.orbicon .logo{width:26px;height:26px}.c1{top:5%}.c2{bottom:6%}.controls button{font-size:10px}.quick{right:12px;bottom:12px}#drawer #ask{padding:14px}#drawer #chat{position:sticky;bottom:0;background:var(--bg);padding:5px 0}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20fill%3D%22%23050816%22%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%2F%3E%3Cpath%20d%3D%22M24%204L42%2012V24Q40%2036%2024%2044Q8%2036%206%2024V12Z%22%20fill%3D%22%23233589%22%20stroke%3D%22%236de6ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2014V32M32%2014V32M16%2024L32%2020%22%20stroke%3D%22white%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E"><link rel="manifest" href="/manifest.webmanifest"><link rel="canonical" href="https://jadon0509.github.io/"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#080c1d"><meta property="og:type" content="website"><meta property="og:title" content="Harshit Singh Jadon | AI Engineering &amp; Cybersecurity"><meta property="og:description" content="Bilingual retrieval, real-time computer vision, secure APIs and an interactive ML lab."><meta property="og:image" content="https://jadon0509.github.io/share.png"><meta property="og:url" content="https://jadon0509.github.io/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jadon0509.github.io/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harshit Singh Jadon","url":"https://jadon0509.github.io/","jobTitle":"AI and ML Engineer","knowsAbout":["Machine learning","Retrieval-augmented generation","Computer vision","API security"],"sameAs":["https://github.com/Jadon0509","https://www.linkedin.com/in/harshit-singh-jadon"]}</script><style>[hidden]{display:none!important}#recruiter{background:var(--fg);color:var(--bg);border-radius:24px;padding:9px 15px}nav{gap:12px}.links{gap:16px}#language,#keys{padding:8px 10px;font-size:13px}#theme{min-width:70px}#notice{position:fixed;bottom:22px;left:18px;padding:12px 18px;background:var(--card);color:var(--cyan);border:1px solid var(--line);border-radius:14px;max-width:85vw;z-index:9;pointer-events:none}#notice:empty{display:none}.extras{display:flex;gap:19px;flex-wrap:wrap;margin-top:16px;font-size:14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.cards article{padding:21px}.cards article>b{font:600 14px monospace;letter-spacing:1px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--cyan)}.cards h3{font-size:21px;margin:14px 0 8px}.cards p{font-size:15px}.cards a{font:600 20px/1.4 'Space Grotesk',sans-serif;margin:8px 0}.cards small{margin-top:auto}#repoQ{min-width:190px}.measure{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;width:100%;margin-top:17px;font-size:15px;flex-basis:auto}.measure output{font:600 15px monospace;color:var(--cyan)}.measure input{grid-column:1/-1;padding:0}#bars{width:100%}#bars div{display:flex;justify-content:space-between}#bars i{display:block;background:var(--line);height:8px;border-radius:7px;margin:7px 0 17px}#bars b{display:block;height:100%;background:linear-gradient(90deg,#6578ff,#51e0ff);border-radius:inherit;transition:width .2s}#playground details{padding:10px 0;background:none;border:0;margin-top:6px}.shell{background:#050b19;color:#9bfadd;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:18px;font:15px/1.7 monospace}#logOut{white-space:pre-wrap;max-height:255px;overflow:auto}#logOut a{color:#bfd9ff;display:block;text-decoration:underline}#shellForm{align-items:center}#cmd{background:transparent;color:white;border:none;padding:7px}#shortcuts button{font-family:monospace;font-size:12px;padding:6px 10px}#palette{width:min(92%,540px);background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:80dvh}#palette::backdrop{background:#060914aa;backdrop-filter:blur(10px)}#palette .row{justify-content:space-between;margin-bottom:10px}#choices button{display:block;text-align:left;width:100%;margin-top:5px}#choices{max-height:45dvh;overflow:auto}#brief{padding:44px 0}#brief h2{margin-bottom:12px}#brief .grid{margin:24px 0}#brief>h3{font-size:21px;margin-bottom:5px}#brief>p{margin-top:4px}.brief main>:not(#brief),.brief .quick,.brief .links,.brief .talk,.brief #menu,.brief #stars,.brief footer{display:none!important}.brief *{animation:none!important;transition:none!important}.brief nav{position:static}#contact details{margin-top:16px}#contact h2{margin-bottom:8px}#offline{display:block}#interview{margin:12px 0;padding:11px 15px;border-radius:12px}#interview button{font-size:13px;margin:8px 6px 0 0;padding:8px 12px}html[lang="hi"] :is(h2,h3,.lead,.tag){letter-spacing:0;line-height:1.4;font-family:'Noto Sans Devanagari',sans-serif}
+@media(max-width:1150px){.links{display:none}#menu{display:block;padding:7px 11px}nav.open .links{position:absolute;display:flex;top:102%;right:0;left:0;justify-content:center;background:var(--card);border:1px solid var(--line);padding:15px;border-radius:16px;flex-wrap:wrap}}
+@media(max-width:780px){nav{gap:6px;padding-inline:9px}.talk{display:none}#language,#keys,#theme,#recruiter,#menu{padding:7px 9px;font-size:12px}#keys{font-size:0}#keys:after{content:'⌘';font-size:15px}#theme{min-width:0}.cards{grid-template-columns:1fr}#repoQ{min-width:100%}#repositories select{max-width:100%;flex:1;padding:11px 6px;font-size:13px}#brief{padding-top:24px}}
+@media(max-width:520px){nav .mark{font-size:0}nav .mark svg{margin:0}nav{width:96%;gap:5px}#language,#keys,#theme,#recruiter,#menu{font-size:11px;padding:7px 6px}#keys{font-size:0}.extras{gap:12px}.modebar button{font-size:11px;padding:8px 10px}.shell{padding:12px;font-size:13px}#samples button{padding:7px 9px;font-size:12px}}
+@media print{body.brief{background:white;color:#111;font:11pt/1.38 Arial;--fg:#111;--muted:#222;--cyan:#233569;--link:#123477;--card:white;--line:#ccc;--tint:white}.brief nav,.brief button,.brief .row:last-child,.brief #notice{display:none!important}.brief main{width:100%}#brief{padding:0}#brief h2{font-size:26pt}#brief h3{font-size:14pt;margin:9px 0}#brief .grid{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#brief article{padding:12px;break-inside:avoid}#brief p{margin:5px 0}#brief a{color:#123477;background:none;padding:0;border:none;box-shadow:none}}
+</style></head><body><canvas id="stars" aria-hidden="true"></canvas><nav><a href="#top" class="mark" aria-label="Home"><svg viewBox="0 0 40 44" width="36" height="40" aria-hidden="true"><path d="M20 2L37 9V22Q34 36 20 42Q5 36 3 22V9Z" fill="#4456fa33" stroke="#7acfff" stroke-width="2"/><path d="M12 13V29M28 13V29M12 22L28 19" stroke="#acb9ff" stroke-width="3"/><circle cx="28" cy="13" r="3" fill="#5cffff"/></svg>HSJ<span>.</span></a><div class="links"><a href="#work">Projects</a><a href="#security">Security</a><a href="#stack">Tech stack</a><a href="#path">Experience</a></div><a class="talk" href="#ask">✦ Ask my CV</a><button id="recruiter">Recruiter</button><button id="language" lang="hi">हिंदी</button><button id="keys" aria-label="Quick navigation">⌘ K</button><button id="theme" aria-label="Switch theme between Midnight, Violet and Light">Light</button><button id="menu" aria-expanded="false" aria-label="Navigation menu">☰</button></nav>
+<main id="top"><section id="brief" hidden><div class="tag">Recruiter view · Noida, India</div><h2>Harshit Singh Jadon</h2><h3>AI & ML Engineer · Python · API Security</h3><p>Early-career engineer with machine learning and cybersecurity internships. I build bilingual retrieval systems and computer vision applications, from model evaluation to API deployment.</p>
+<div class="row"><a class="cta primary" download="Harshit_Singh_Jadon_Resume.pdf" href="Harshit-Singh-Jadon.pdf">Download résumé</a><a href="https://www.linkedin.com/in/harshit-singh-jadon" class="cta">LinkedIn</a><a href="https://github.com/Jadon0509" class="cta">GitHub</a><button data-copy="email">Copy email</button><button data-copy="brief">Copy recruiter link</button><button id="printBrief">Print summary</button></div><p>jadonharshitmca@gmail.com</p>
+<div class="grid"><article><div class="tag">01 / Generative AI</div><h3>Swasthya Saathi</h3><p>Built a Hindi and English assistant using ChromaDB and Sentence Transformers. Added model fallback, JWT authentication and 235 automated tests.</p><a href="https://swasthya-saathi-1s7k.onrender.com/">Open live demo →</a></article>
+<article><div class="tag">02 / Computer vision</div><h3>Multi-object tracking</h3><p>Connected YOLOv8 and DeepSORT to FastAPI. Tracks retain IDs across frames, and line crossings appear in CSV logs and live counts.</p><a href="https://github.com/Jadon0509/Real-Time-Multi-Object-Detection-Tracking-Analytics-System">Review source →</a></article></div>
+<h3>Internships</h3><p>ISEA Project, MeitY · Dec 2024 – Feb 2025 · Multiclass classification, PCA, SMOTE-ENN, F1 and ROC-AUC.</p><p>C-DAC Noida · May – Jun 2024 · Cyber Gyan training in vulnerability assessment and security fundamentals.</p>
+<h3>Qualifications</h3><p>MCA silver medal · 8.76 CGPA · PG Certificate in AI, C-DAC Noida · UGC-NET Computer Science, qualified for PhD admission.</p><div class="row"><a href="#playground">ML playground</a><a href="#repositories">All projects</a><a href="#ask">Interview assistant</a></div></section><header class="hero"><div class="intro"><div class="modebar" role="group" aria-label="Portfolio mode"><button id="aiMode" aria-pressed="true">AI Mode</button><button id="cyberMode" aria-pressed="false">Cyber Mode</button></div>
 <h1>Harshit<br><em>Singh Jadon</em></h1>
 <p class="lead" id="roleTitle">I build AI systems and secure the APIs behind them.</p>
 <p id="summary">From bilingual search to real-time computer vision, I work across machine learning, authentication and application security.</p>
 <div class="row"><a class="cta primary" id="explore" href="#work">Explore projects <span>→</span></a><a class="cta" href="Harshit-Singh-Jadon.pdf" download="Harshit_Singh_Jadon_Resume.pdf">Résumé ↓</a><a href="https://www.linkedin.com/in/harshit-singh-jadon">LinkedIn</a></div>
-<div class="sub">Noida, India <b>·</b> MCA Silver Medallist <b>·</b> C-DAC AI</div></div>
+<div class="extras"><a href="#playground">ML playground</a><a href="#repositories">All projects</a><a href="#contact">Contact</a></div><div class="sub">Noida, India <b>·</b> MCA Silver Medallist <b>·</b> C-DAC AI</div></div>
 <div class="visual" id="robot">
 <div class="art">
 <canvas width="1120" height="1040" id="globe" aria-label="Rotating network of blue and violet nodes around a shield"></canvas>
@@ -70,11 +81,18 @@ nav{position:sticky;top:12px;background:var(--glass);border:1px solid var(--line
 </div><div class="controls"><button id="switchViz">View neural mesh</button><button id="pause">Pause motion</button></div></div></header>
 <div class="techbelt" aria-hidden="true"><div id="belt"></div></div><div class="signalrow"><div><b>2,000+</b><small>Conditions indexed</small></div><div><b>235</b><small>Healthcare app tests</small></div><div><b>90%+</b><small>ISEA classifier accuracy</small></div><div><b>2</b><small>Languages in Swasthya Saathi</small></div></div><section id="work"><div class="tag">01 / Selected work</div><h2>Applied AI projects</h2><div class="grid"><article><div class="tag">GenAI · English + Hindi</div><h3>Swasthya Saathi</h3><p>A retrieval pipeline searches a knowledge base covering 2,000+ conditions. Gemini and Groq provide model fallback behind a Flask API with JWT authentication. The deployment pipeline includes 235 tests.</p><div class="small">ChromaDB · Sentence Transformers · PostgreSQL</div><img src="retrieval.gif" alt="Illustration of query retrieval, context selection and generation"><div class="demo"><strong>Try keyword retrieval</strong><p>Search a small project glossary. This demo uses word overlap and contains no patient data.</p><form id="retrieve"><input required maxlength="120" aria-label="Search project glossary" value="model fallback"><button>Find</button></form><p id="match" aria-live="polite"></p></div><div class="row"><a href="https://swasthya-saathi-1s7k.onrender.com/">Launch app <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a></div></article>
 <article><div class="tag">Computer vision · Tracking</div><h3>Counting line crossings</h3><p>YOLOv8 detects objects and DeepSORT maintains IDs across frames. I use those tracks to count crossings, save a CSV log and serve live statistics through FastAPI.</p><div class="small">OpenCV · YOLO-World · PyTorch · FastAPI</div><svg id="trackview" viewBox="0 0 500 184" role="img" aria-label="Three simulated tracks with a movable crossing line"><rect width="500" height="184" fill="#091822"/><g font-family="monospace" font-size="13" fill="#9fccc2"><text x="18" y="22">LIVE SIMULATION</text><text id="crossed" x="475" y="22" text-anchor="end">0 / 3</text></g><g stroke="#27414b" stroke-dasharray="4 5"><path d="M32 58H468M32 104H468M32 150H468"/></g><path id="gate" stroke="#6ddcff" stroke-width="2" d="M250 32V175"/><g transform="translate(32 58)"><rect width="0" y="-2" height="4" rx="2" fill="#427567"/><g class="runner"><rect x="-21" y="-14" width="42" height="28" fill="#91bdff" rx="5"/><text text-anchor="middle" fill="#051316" font-size="13" font-family="monospace" y="5">01</text></g></g><g transform="translate(32 104)"><rect width="0" y="-2" height="4" rx="2" fill="#427567"/><g class="runner"><rect x="-21" y="-14" width="42" height="28" fill="#91bdff" rx="5"/><text text-anchor="middle" fill="#051316" font-size="13" font-family="monospace" y="5">02</text></g></g><g transform="translate(32 150)"><rect width="0" y="-2" height="4" rx="2" fill="#427567"/><g class="runner"><rect x="-21" y="-14" width="42" height="28" fill="#91bdff" rx="5"/><text text-anchor="middle" fill="#051316" font-size="13" font-family="monospace" y="5">03</text></g></g></svg><div class="demo"><strong>Move the counting line</strong><p>Three simulated tracks end at 35%, 66% and 90%. Adjust the threshold to recompute crossings.</p><input type="range" min="1" max="100" value="50" id="line" aria-label="Counting line position"><p id="count" aria-live="polite"></p></div><div class="row"><a href="https://github.com/Jadon0509/Real-Time-Multi-Object-Detection-Tracking-Analytics-System">Explore source <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a></div></article></div><p>The animations illustrate pipeline behavior. <a href="https://github.com/Jadon0509?tab=repositories">Browse more projects →</a></p></section><section id="security"><div class="tag">02 / Cybersecurity</div><h2>Who can access what?</h2><div class="wrap"><div><h3>From Cyber Gyan to API design</h3><p>During my C-DAC Noida internship, I studied vulnerability assessment and security fundamentals. For Swasthya Saathi, I used JWT authentication to protect Flask endpoints.</p><p>Authentication establishes identity. Authorization checks what that identity can do. Try changing the role and action in this fictional access policy.</p><a href="#path">See experience ↓</a></div><article class="lab"><div class="tag">Interactive lab / simulated roles</div><h3>Access policy</h3><div class="selectors"><label>Role<select id="role"><option>Visitor</option><option selected>Member</option><option>Editor</option></select></label><label>Request<select id="request"><option>View public page</option><option>Read own profile</option><option selected>Edit article</option></select></label></div><div id="decision" role="status"></div><small>Local simulation with sample data only.</small></article></div><div class="dashboard"><div><div class="tag">Simulated activity · Last 24 checks</div><h3>Access decisions</h3><div class="dashmetric"><div><strong id="yes">0</strong><small>Allowed</small></div><div><strong id="no">0</strong><small>Denied</small></div></div><div class="row"><button id="record">Run check</button><button id="clearLog">Clear log</button></div></div><div><svg viewBox="0 0 402 138" id="chart" role="img" aria-label="Policy history, allowed on top and denied below"></svg><p id="last" role="status"></p></div></div></section>
-<section id="stack"><div class="tag">03 / Technology</div><h2>My tech stack</h2><div class="row" id="filters"><button aria-pressed="true">All</button><button aria-pressed="false">AI & ML</button><button aria-pressed="false">APIs & security</button><button aria-pressed="false">Data</button><button aria-pressed="false">Delivery</button></div><div id="skillbox"><div id="orbit" class="orbitbox" aria-label="Rotating technology explorer"><span class="centerlabel">HSJ</span></div><div id="tools"></div></div><p id="explain" aria-live="polite">Select a tool to see how it fits into my work.</p></section><section id="path"><div class="tag">04 / Experience & education</div><h2>Experience & education</h2><div class="wrap"><div><div class="history"><span class="tag">Dec 2024 – Feb 2025</span><h3>ML intern · ISEA Project, MeitY</h3><p>Trained a multiclass classifier with over 90% accuracy. Compared F1 and ROC-AUC, applied PCA and addressed class imbalance with SMOTE-ENN.</p></div><div class="history"><span class="tag">May – Jun 2024</span><h3>Cybersecurity intern · Cyber Gyan · C-DAC Noida</h3><p>Completed virtual training in ethical hacking, penetration testing and vulnerability assessment through the Cyber Gyan project.</p></div></div><div><details open><summary>AI & academic awards</summary><p>PG Certificate in Artificial Intelligence · C-DAC Noida · 84.62% · 2026</p><p>MCA · Silver Medallist · 8.76 CGPA · 2023–25</p><p>BCA · 72.6% · 2020–23</p></details><details><summary>Qualifications & certifications</summary><p>UGC-NET Computer Science and Applications · Qualified for PhD admission, December 2025</p><p>Google IT Automation with Python · Oracle Certified Foundations Associate</p></details><details><summary>Tools I use</summary><p>Python, SQL, scikit-learn, TensorFlow, PyTorch, LangChain, LangGraph, Flask, FastAPI, Docker, AWS and GitHub Actions.</p></details></div></div></section>
-<section><div class="tag">05 / GitHub</div><h2>Public activity</h2><div class="wrap"><a href="https://github.com/Jadon0509"><img src="https://raw.githubusercontent.com/Jadon0509/Jadon0509/main/activity.svg" alt="GitHub contribution calendar and language mix"></a><div><h3>Recently pushed projects</h3><div id="events"><a href="https://github.com/Jadon0509?tab=repositories">View repositories <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a></div><small>Refreshed daily from public GitHub data.</small></div></div><img class="activity" src="snake.svg" loading="lazy" alt="40 weeks of GitHub contributions with an animated trail"></section>
+<section id="playground"><div class="tag">Machine learning / Live inference</div><h2>Classify an iris flower</h2><p>Adjust four measurements to run a trained logistic regression model in your browser. The inputs stay on this device.</p>
+<div class="grid"><article><div class="row" id="samples"><button id="sample0">Sample A</button><button id="sample1">Sample B</button><button id="sample2">Sample C</button></div><label class="measure"><span>Sepal length</span><output id="val0"></output><input id="measure0" type="range" min="4" max="8" step="0.1" value="4.4"></label><label class="measure"><span>Sepal width</span><output id="val1"></output><input id="measure1" type="range" min="2" max="4.5" step="0.1" value="3"></label><label class="measure"><span>Petal length</span><output id="val2"></output><input id="measure2" type="range" min="1" max="7" step="0.1" value="1.3"></label><label class="measure"><span>Petal width</span><output id="val3"></output><input id="measure3" type="range" min="0.1" max="2.5" step="0.1" value="0.2"></label>
+</article><article><div class="tag">Model prediction</div><h3 id="prediction" aria-live="polite"></h3><div id="bars"></div><small>Confidence scores are estimates. Unusual measurements may produce unreliable results.</small><details><summary>How was it tested?</summary><p>Trained on 120 examples from the scikit-learn Iris dataset. On a separate test set, 29 of 30 predictions were correct. One versicolor was classified as virginica.</p><p>StandardScaler · LogisticRegression · C = 3 · Stratified split · Seed 42</p></details></article></div></section><section id="stack"><div class="tag">03 / Technology</div><h2>My tech stack</h2><div class="row" id="filters"><button aria-pressed="true">All</button><button aria-pressed="false">AI & ML</button><button aria-pressed="false">APIs & security</button><button aria-pressed="false">Data</button><button aria-pressed="false">Delivery</button></div><div id="skillbox"><div id="orbit" class="orbitbox" aria-label="Rotating technology explorer"><span class="centerlabel">HSJ</span></div><div id="tools"></div></div><p id="explain" aria-live="polite">Select a tool to see how it fits into my work.</p></section><section id="path"><div class="tag">04 / Experience & education</div><h2>Experience & education</h2><div class="wrap"><div><div class="history"><span class="tag">Dec 2024 – Feb 2025</span><h3>ML intern · ISEA Project, MeitY</h3><p>Trained a multiclass classifier with over 90% accuracy. Compared F1 and ROC-AUC, applied PCA and addressed class imbalance with SMOTE-ENN.</p></div><div class="history"><span class="tag">May – Jun 2024</span><h3>Cybersecurity intern · Cyber Gyan · C-DAC Noida</h3><p>Completed virtual training in ethical hacking, penetration testing and vulnerability assessment through the Cyber Gyan project.</p></div></div><div><details open><summary>AI & academic awards</summary><p>PG Certificate in Artificial Intelligence · C-DAC Noida · 84.62% · 2026</p><p>MCA · Silver Medallist · 8.76 CGPA · 2023–25</p><p>BCA · 72.6% · 2020–23</p></details><details><summary>Qualifications & certifications</summary><p>UGC-NET Computer Science and Applications · Qualified for PhD admission, December 2025</p><p>Google IT Automation with Python · Oracle Certified Foundations Associate</p></details><details><summary>Tools I use</summary><p>Python, SQL, scikit-learn, TensorFlow, PyTorch, LangChain, LangGraph, Flask, FastAPI, Docker, AWS and GitHub Actions.</p></details></div></div></section>
+<section id="credentials"><div class="tag">From my résumé</div><h2>Education & certifications</h2><div class="cards"><article><b>AI</b><h3>C-DAC Noida</h3><p>PG Certificate in Artificial Intelligence · 84.62% · 2026</p></article><article><b>NET</b><h3>UGC-NET</h3><p>Computer Science and Applications · Qualified for PhD admission · Dec 2025</p></article><article><b>PY</b><h3>Google</h3><p>IT Automation with Python</p></article><article><b>DB</b><h3>Oracle</h3><p>Certified Foundations Associate</p></article></div><a href="Harshit-Singh-Jadon.pdf">View qualifications in the résumé →</a></section>
+<section id="repositories"><div class="tag">Public work / GitHub</div><h2>Project explorer</h2><div class="row"><input type="search" id="repoQ" placeholder="Search projects" aria-label="Search projects"><select id="repoLang" aria-label="Language"><option value="">All languages</option></select><select id="order" aria-label="Sort projects"><option value="date">Recent activity</option><option value="stars">Most stars</option><option value="name">Name</option></select></div><p id="total" role="status"></p><div id="repoGrid" class="cards"></div><a href="https://github.com/Jadon0509?tab=repositories">View all on GitHub →</a></section>
+<section id="terminal"><div class="tag">Quick navigation / Ctrl + K</div><h2>Portfolio terminal</h2><div class="shell"><div id="logOut" aria-live="polite">HSJ / Type help to see commands.</div><form id="shellForm"><span>hsj ~ $</span><input id="cmd" aria-label="Portfolio command" autocomplete="off" maxlength="64" placeholder="help"><button>Run</button></form></div><div class="row" id="shortcuts"><button>help</button><button>skills</button><button>projects</button><button>resume</button><button>contact</button><button>clear</button></div></section><section><div class="tag">05 / GitHub</div><h2>Public activity</h2><div class="wrap"><a href="https://github.com/Jadon0509"><img src="https://raw.githubusercontent.com/Jadon0509/Jadon0509/main/activity.svg" alt="GitHub contribution calendar and language mix"></a><div><h3>Recently pushed projects</h3><div id="events"><a href="https://github.com/Jadon0509?tab=repositories">View repositories <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a></div><small>Refreshed daily from public GitHub data.</small></div></div><img class="activity" src="snake.svg" loading="lazy" alt="40 weeks of GitHub contributions with an animated trail"></section>
 <div id="chatHome"></div><section id="ask"><div class="tag">06 / Portfolio assistant</div><h2>Ask about Harshit.</h2><p>Explore my projects, experience and education in English, Hindi or Hinglish. This assistant searches curated CV answers locally. Your chat stays in this tab.</p>
-<button class="model" hidden id="native">Use on-device AI</button><small id="aiState">CV search · English / Hindi / Hinglish</small><div id="prompts" class="row"><button>AI projects</button><button>How does RAG work?</button><button>Cybersecurity</button><button>ML internship</button><button>Skills</button><button>Contact</button><button id="reset">Clear chat</button></div>
-<div id="answer" role="log" aria-live="polite" tabindex="0"></div><form id="chat"><input id="question" placeholder="Ask a question… / सवाल पूछें" aria-label="Ask about Harshit" required maxlength="400" autocomplete="off"><button class="primary">Send ↑</button></form></section></main><a class="quick" href="#ask">✦ Ask CV</a><footer><b class="mark">HSJ<em>.</em></b><a href="https://www.linkedin.com/in/harshit-singh-jadon">LinkedIn <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a><a href="https://github.com/Jadon0509">GitHub <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a><a href="#top">Back to top ↑</a></footer><dialog id="drawer" aria-label="Harshit’s CV assistant"><button id="closeChat" aria-label="Close assistant">×</button></dialog>
+<button class="model" hidden id="native">Use on-device AI</button><small id="aiState">CV search · English / Hindi / Hinglish</small><details id="interview"><summary>Interview questions</summary><button>Why hire Harshit?</button><button>Project trade-offs</button><button>Best role fit</button></details><div id="prompts" class="row"><button>AI projects</button><button>How does RAG work?</button><button>Cybersecurity</button><button>ML internship</button><button>Skills</button><button>Contact</button><button id="reset">Clear chat</button></div>
+<div id="answer" role="log" aria-live="polite" tabindex="0"></div><form id="chat"><input id="question" placeholder="Ask a question… / सवाल पूछें" aria-label="Ask about Harshit" required maxlength="400" autocomplete="off"><button class="primary">Send ↑</button></form></section><section id="contact"><div class="tag">Contact</div><h2>Let’s discuss a role.</h2><p>For AI, machine learning and Python opportunities, send the role, team and location.</p><div class="row"><a class="cta primary" href="https://www.linkedin.com/in/harshit-singh-jadon">Message on LinkedIn</a><button data-copy="email">Copy email</button><a download="Harshit_Singh_Jadon_Resume.pdf" href="Harshit-Singh-Jadon.pdf">Download résumé ↓</a></div><p>jadonharshitmca@gmail.com</p>
+<details><summary>Install this portfolio</summary><p>Choose Install app or Add to Home Screen in your browser. On iPhone use Share, then Add to Home Screen.</p><button id="installBtn" hidden>Install app</button><small id="offline"></small></details>
+<details><summary>This visit · Local statistics</summary><p id="stats"></p><small>Counts stay in this tab and are not sent to an analytics service.</small></details></section></main>
+<dialog id="palette" aria-label="Quick navigation"><div class="row"><strong>Jump to</strong><button aria-label="Close" id="exitKeys">×</button></div><input id="queryNav" type="search" aria-label="Find section" placeholder="Find a section"><div id="choices"></div></dialog><div id="notice" role="status"></div><a class="quick" href="#ask">✦ Ask CV</a><footer><b class="mark">HSJ<em>.</em></b><a href="https://www.linkedin.com/in/harshit-singh-jadon">LinkedIn <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a><a href="https://github.com/Jadon0509">GitHub <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 11L11 1M2 1H11V10"/></svg></a><a href="#top">Back to top ↑</a></footer><dialog id="drawer" aria-label="Harshit’s CV assistant"><button id="closeChat" aria-label="Close assistant">×</button></dialog>
 <script>
 const el=id=>document.getElementById(id),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const toggles=(key,yes)=>{document.body.classList.toggle(key,yes);if(key==='light')el('theme').textContent=yes?'Dark':'Light';else{el('pause').textContent=yes?'Play motion':'Pause motion';}};
@@ -217,7 +235,7 @@ function mode(c){
  el('switchViz').textContent='View neural mesh';
  let first=el(c?'security':'work'),second=el(c?'work':'security');second.before(first);
  first.querySelector('.tag').textContent=c?'01 / Cybersecurity':'01 / Selected work';second.querySelector('.tag').textContent=c?'02 / Selected work':'02 / Cybersecurity';
- el('filters').children[c?2:0].click();el('prompts').prepend([...el('prompts').children].find(x=>x.textContent===(c?'Cybersecurity':'AI projects')));
+ el('filters').children[c?2:0].click();el('prompts').prepend([...el('prompts').children].find(x=>x.textContent===(c?'Cybersecurity':'AI projects')||x.textContent===(c?'साइबर सुरक्षा':'AI प्रोजेक्ट'))||el('prompts').firstElementChild);
  refresh()
 }
 el('aiMode').onclick=()=>mode(false);el('cyberMode').onclick=()=>mode(true);mode(location.hash==='#security');
@@ -250,4 +268,266 @@ el('reset').addEventListener('click',()=>stopModel());
 async function submitChat(raw){if(!raw.trim())return;if(!native){respond(raw);return}const ticket=++generation;message(raw,true);let send=el('chat').querySelector('button');send.disabled=true;try{let reply=await session.prompt(raw);if(generation===ticket)message(reply,false,'cv contact')}catch{if(generation===ticket){stopModel();message('The on-device model stopped. CV search is active again.')}}finally{if(generation===ticket)send.disabled=false}}
 el('chat').onsubmit=e=>{e.preventDefault();let raw=el('question').value;el('question').value='';submitChat(raw)};
 el('prompts').onclick=e=>{if(e.target.id==='reset')clearChat();else if(e.target.tagName==='BUTTON'&&!el('chat').querySelector('button').disabled)submitChat(e.target.innerText)};
+
+;(()=>{
+const isHi=()=>document.documentElement.lang==='hi',T=(a,b)=>isHi()?b:a;
+const counters=[0,0,0,0],visited=new Set();
+function report(i){if(i!==undefined)counters[i]++;el('stats').textContent=T(['Sections viewed','Project clicks','Résumé clicks','Chat questions'],['देखे हुए अनुभाग','प्रोजेक्ट क्लिक','रिज़्यूमे क्लिक','चैट के प्रश्न']).map((v,j)=>v+' '+counters[j]).join(' · ')}
+const seen=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting&&!visited.has(e.target)){visited.add(e.target);report(0)}});document.querySelectorAll('section').forEach(s=>seen.observe(s));
+el('chat').addEventListener('submit',()=>report(3));el('prompts').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'&&e.target.id!=='reset')report(3)});
+let tid;
+function toast(t){el('notice').textContent=t;clearTimeout(tid);tid=setTimeout(()=>el('notice').textContent='',3500)}
+function brief(on,write=true){
+ document.body.classList.toggle('brief',on);el('brief').hidden=!on;el('recruiter').textContent=on?T('Full site','पूरी साइट'):T('Recruiter','भर्ती सारांश');el('recruiter').setAttribute('aria-pressed',on);
+ if(on&&!document.body.classList.contains('still')){document.body.dataset.restart='yes';el('pause').click()}else if(!on&&document.body.dataset.restart){delete document.body.dataset.restart;if(!motion.matches&&document.body.classList.contains('still'))el('pause').click()}
+ if(write){let url=new URL(location.href);url.hash='';if(on)url.searchParams.set('view','recruiter');else url.searchParams.delete('view');history.pushState({},'',url);window.scrollTo({top:0,behavior:'instant'})}
+}
+el('recruiter').onclick=()=>brief(el('brief').hidden);el('printBrief').onclick=()=>window.print();
+addEventListener('popstate',()=>brief(new URLSearchParams(location.search).get('view')==='recruiter',false));
+document.addEventListener('click',async e=>{
+ const copy=e.target.closest('[data-copy]'),a=e.target.closest('a');
+ if(copy){const value=copy.dataset.copy==='email'?'jadonharshitmca@gmail.com':location.origin+'/?view=recruiter';try{await navigator.clipboard.writeText(value);toast(T('Copied to clipboard','कॉपी हो गया'))}catch{toast(value)}}
+ if(a){const href=a.getAttribute('href')||'';if(href.startsWith('#')&&document.body.classList.contains('brief'))brief(false);if(a.hasAttribute('download'))report(2);if(href.includes('github.com/Jadon0509/')||href.includes('onrender.com'))report(1)}
+});
+const model={"mean": [5.841666666666668, 3.0483333333333342, 3.769999999999999, 1.2049999999999987], "scale": [0.837415003978845, 0.44665111913239636, 1.7611359970201048, 0.7594789880788891], "weights": [[-1.4029147986519452, 1.3369887612620643, -2.4701235264167214, -2.34449631213961], [0.7993896602641454, -0.3196303081871266, -0.5542863311286836, -1.1252450941468226], [0.6035251383878001, -1.0173584530749384, 3.024409857545407, 3.4697414062864342]], "bias": [-0.23264537624753934, 2.732145876401735, -2.4995005001541957], "test": [[10, 0, 0], [0, 9, 1], [0, 0, 10]], "examples": [[4.4, 3.0, 1.3, 0.2], [4.9, 2.4, 3.3, 1.0], [6.1, 3.0, 4.9, 1.8]]},species=['Setosa','Versicolor','Virginica'];
+function classify(){
+ let raw=model.mean.map((m,i)=>{let value=Number(el('measure'+i).value);el('val'+i).textContent=value.toFixed(1)+' cm';return (value-m)/model.scale[i]});
+ let scores=model.weights.map((w,i)=>w.reduce((sum,k,j)=>sum+k*raw[j],model.bias[i])),max=Math.max(...scores),ex=scores.map(x=>Math.exp(x-max)),sum=ex.reduce((a,b)=>a+b,0);
+ el('prediction').textContent='Iris '+species[scores.indexOf(max)];
+ el('bars').innerHTML=ex.map((v,i)=>{let p=(100*v/sum).toFixed(1);return '<div><span>'+species[i]+'</span><strong>'+p+'%</strong></div><i><b style="width:'+p+'%"></b></i>'}).join('')
+}
+model.examples.forEach((row,j)=>el('sample'+j).onclick=()=>{row.forEach((v,i)=>el('measure'+i).value=v);classify()});model.mean.forEach((_,i)=>el('measure'+i).oninput=classify);classify();
+const dest={top:'Overview',brief:'Recruiter summary',work:'AI projects',playground:'ML playground',security:'Security lab',stack:'Skills',path:'Experience',credentials:'Certifications',repositories:'Project explorer',terminal:'Terminal',ask:'Interview assistant',contact:'Contact',resume:'Download résumé'};
+function jump(k){
+ if(el('palette').open)el('palette').close();
+ if(k==='resume'){document.querySelector('a[download]').click();return}
+ if(k==='brief'){brief(true);return}
+ if(!el('brief').hidden)brief(false);
+ if(k==='ask'){document.querySelector('.quick').click();return}
+ location.hash=k;el(k).scrollIntoView({block:'start'})
+}
+function list(){let q=el('queryNav').value.toLowerCase();el('choices').replaceChildren();for(let [k,v] of Object.entries(dest)){let label=isHi()?tr[v]||v:v;if(!(label+' '+v+' '+k).toLowerCase().includes(q))continue;let item=document.createElement('button');item.textContent=label;item.onclick=()=>jump(k);el('choices').append(item)}if(!el('choices').children.length)el('choices').textContent=T('No matching section','कोई अनुभाग नहीं मिला')}
+function palette(){if(drawer.open)drawer.close();el('queryNav').value='';list();el('palette').showModal();el('queryNav').focus()}
+el('keys').onclick=palette;el('exitKeys').onclick=()=>el('palette').close();el('queryNav').oninput=list;el('queryNav').onkeydown=e=>{if(e.key==='Enter')el('choices').querySelector('button')?.click()};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(el('palette').open)el('palette').close();else palette()}});
+const commands={skills:'stack',projects:'repositories',resume:'resume',contact:'contact',security:'security',ml:'playground',recruiter:'brief',experience:'path',chat:'ask',github:'repositories',certs:'credentials'};
+function command(raw){const v=raw.trim().toLowerCase(),d=commands[v],log=el('logOut');el('cmd').value='';if(v==='clear'){log.replaceChildren();return}
+ const row=document.createElement('div');row.textContent='$ '+v+'\n';log.append(row);
+ if(Object.hasOwn(commands,v)){let item=document.createElement('a');item.textContent=(isHi()?tr[dest[d]]||dest[d]:dest[d])+' →';item.href=d==='resume'?'Harshit-Singh-Jadon.pdf':'#'+d;item.onclick=e=>{e.preventDefault();jump(d)};row.append(item)}
+ else row.append((v==='help'?'':T('Unknown command. ','कमांड नहीं मिली। '))+'help · '+Object.keys(commands).join(' · ')+' · clear');
+ if(log.childNodes.length>16)log.firstChild.remove();log.scrollTop=log.scrollHeight}
+el('shellForm').onsubmit=e=>{e.preventDefault();command(el('cmd').value)};el('shortcuts').onclick=e=>{if(e.target.tagName==='BUTTON')command(e.target.textContent)};
+let projects=[];
+function show(){
+ let lang=el('repoLang').value,q=el('repoQ').value.trim().toLowerCase();const rows=projects.filter(r=>(!lang||lang===r.language)&&[r.name,r.description,r.language].join(' ').toLowerCase().includes(q));
+ if(el('order').value==='stars')rows.sort((a,b)=>b.stars-a.stars);else if(el('order').value==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));else rows.sort((a,b)=>b.date.localeCompare(a.date));
+ el('total').textContent=rows.length+T(' public projects',' सार्वजनिक प्रोजेक्ट');el('repoGrid').replaceChildren();
+ for(const r of rows){let article=document.createElement('article'),link=document.createElement('a'),desc=document.createElement('p'),date=document.createElement('small');link.href='https://github.com/Jadon0509/'+encodeURIComponent(r.name);link.textContent=r.name.replaceAll('-',' ')+' ↗';desc.textContent=r.description;date.textContent=r.language+' · ★ '+r.stars+' · '+r.date;article.append(link,desc,date);el('repoGrid').append(article)}
+}
+fetch('projects.json').then(r=>r.json()).then(data=>{projects=data;for(let l of [...new Set(data.map(r=>r.language))].sort())el('repoLang').add(new Option(l,l));show()}).catch(()=>el('total').textContent='Open GitHub to view the latest projects.');
+el('repoQ').oninput=show;el('repoLang').onchange=el('order').onchange=show;
+let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;el('installBtn').hidden=false});el('installBtn').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;el('installBtn').hidden=true}};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('offline').textContent=T('Core files ready offline.','मुख्य फ़ाइलें ऑफ़लाइन उपलब्ध हैं।')).catch(()=>el('offline').textContent='Offline storage unavailable.');
+const qa=[
+['Why hire Harshit?','Harshit offers a combination of ML experimentation and application development. For a concrete example, review the tracking pipeline and ask how persistent IDs prevent duplicate counts.','हर्षित ने ML मॉडल और ऐप दोनों पर काम किया है। ट्रैकिंग प्रोजेक्ट में उनसे पूछें कि एक ही वस्तु को बार-बार गिनने से कैसे बचते हैं।','vision cv'],
+['Project trade-offs','Retrieval adds search latency but gives the language model relevant context. A fallback provider improves resilience but adds integration and testing work. These are design trade-offs, not measured speed claims.','सर्च में समय लगता है लेकिन मॉडल को सही संदर्भ मिलता है। दूसरे मॉडल का विकल्प विश्वसनीयता बढ़ा सकता है पर अतिरिक्त टेस्ट भी चाहिए।','demo work'],
+['Best role fit','The CV supports early-career roles in AI applications, computer vision and Python APIs. The Cyber Gyan internship adds security fundamentals. Ask about JWT authentication or model evaluation.','CV के अनुसार AI ऐप, कंप्यूटर विज़न और Python API के शुरुआती करियर वाले पद उपयुक्त हैं। साइबर ज्ञान इंटर्नशिप से सुरक्षा का प्रशिक्षण भी मिला।','path cv']];
+function answerInterview(i){const a=qa[i];report(3);message(isHi()?tr[a[0]]:a[0],true);message(a[isHi()?2:1],false,a[3])}
+el('interview').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>answerInterview(i));
+const oldSubmit=el('chat').onsubmit;
+el('chat').onsubmit=e=>{let s=el('question').value.trim().toLowerCase(),i=/why hire|hire harshit|strengths|क्यों चुन/.test(s)?0:/trade.off|tradeoff|trade off|technical decision/.test(s)?1:/role fit|best role|suitable role/.test(s)?2:-1;if(i>=0){e.preventDefault();answerInterview(i);el('question').value='';return}return oldSubmit(e)};
+const tr=Object.fromEntries(`Projects|प्रोजेक्ट
+Security|सुरक्षा
+Tech stack|तकनीक
+Experience|अनुभव
+✦ Ask my CV|✦ CV से पूछें
+AI Mode|AI मोड
+Cyber Mode|साइबर मोड
+AI & Machine Learning Engineer|AI और मशीन लर्निंग इंजीनियर
+Cybersecurity & API security|साइबर सुरक्षा और API सुरक्षा
+I build bilingual AI assistants, real-time vision systems and secure Python APIs.|मैं हिंदी और अंग्रेज़ी में AI असिस्टेंट, रियल-टाइम विज़न सिस्टम और सुरक्षित Python APIs बनाता हूँ।
+I apply lessons from C-DAC’s Cyber Gyan internship to authentication, access policies and API design.|मैं C-DAC के साइबर ज्ञान प्रशिक्षण का उपयोग पहचान सत्यापन, अनुमति और API डिज़ाइन में करता हूँ।
+Explore projects|प्रोजेक्ट देखें
+Try security lab|सुरक्षा लैब आज़माएँ
+Résumé ↓|रिज़्यूमे ↓
+Noida, India|नोएडा, भारत
+MCA Silver Medallist|MCA रजत पदक
+View neural mesh|न्यूरल मेश देखें
+Show brain|ब्रेन देखें
+Show shield|शील्ड देखें
+Pause motion|एनीमेशन रोकें
+Play motion|एनीमेशन चलाएँ
+Conditions indexed|सूचीबद्ध स्वास्थ्य स्थितियाँ
+Healthcare app tests|हेल्थ ऐप के टेस्ट
+ISEA classifier accuracy|ISEA मॉडल की सटीकता
+Languages in Swasthya Saathi|स्वास्थ्य साथी की भाषाएँ
+01 / Selected work|01 / चुनिंदा काम
+02 / Selected work|02 / चुनिंदा काम
+Applied AI projects|AI प्रोजेक्ट
+GenAI · English + Hindi|GenAI · अंग्रेज़ी और हिंदी
+A retrieval pipeline searches a knowledge base covering 2,000+ conditions. Gemini and Groq provide model fallback behind a Flask API with JWT authentication. The deployment pipeline includes 235 tests.|यह सिस्टम 2,000 से अधिक स्वास्थ्य स्थितियों से जुड़ी जानकारी खोजता है। Flask API में JWT, Gemini और Groq का उपयोग होता है। डिप्लॉयमेंट से पहले 235 टेस्ट चलते हैं।
+Try keyword retrieval|शब्दों से खोजें
+Search a small project glossary. This demo uses word overlap and contains no patient data.|प्रोजेक्ट की शब्दावली में खोजें। इस डेमो में मरीजों का डेटा नहीं है।
+Find|खोजें
+Launch app|ऐप खोलें
+Computer vision · Tracking|कंप्यूटर विज़न · ट्रैकिंग
+Counting line crossings|रेखा पार करने वाली वस्तुओं की गिनती
+YOLOv8 detects objects and DeepSORT maintains IDs across frames. I use those tracks to count crossings, save a CSV log and serve live statistics through FastAPI.|YOLOv8 वस्तुओं को पहचानता है और DeepSORT उनकी ID बनाए रखता है। मैं इन ट्रैक्स से गिनती करता हूँ, CSV लॉग बनाता हूँ और FastAPI से आँकड़े दिखाता हूँ।
+Move the counting line|गिनती की रेखा बदलें
+Three simulated tracks end at 35%, 66% and 90%. Adjust the threshold to recompute crossings.|तीन ट्रैक 35%, 66% और 90% पर समाप्त होते हैं। गिनती बदलने के लिए रेखा खिसकाएँ।
+Explore source|सोर्स कोड देखें
+The animations illustrate pipeline behavior.|एनीमेशन से समझें कि सिस्टम कैसे काम करता है।
+Browse more projects →|और प्रोजेक्ट देखें →
+02 / Cybersecurity|02 / साइबर सुरक्षा
+01 / Cybersecurity|01 / साइबर सुरक्षा
+Who can access what?|किसे क्या अनुमति है?
+From Cyber Gyan to API design|साइबर ज्ञान से API डिज़ाइन तक
+During my C-DAC Noida internship, I studied vulnerability assessment and security fundamentals. For Swasthya Saathi, I used JWT authentication to protect Flask endpoints.|C-DAC नोएडा में मैंने सुरक्षा और कमज़ोरियों के आकलन का प्रशिक्षण लिया। स्वास्थ्य साथी में Flask API की सुरक्षा के लिए JWT का उपयोग किया।
+Authentication establishes identity. Authorization checks what that identity can do. Try changing the role and action in this fictional access policy.|पहचान की जाँच और अनुमति की जाँच अलग हैं। इस काल्पनिक उदाहरण में भूमिका और अनुरोध बदलकर देखें।
+See experience ↓|अनुभव देखें ↓
+Interactive lab / simulated roles|लैब / काल्पनिक भूमिकाएँ
+Access policy|अनुमति के नियम
+Role|भूमिका
+Visitor|आगंतुक
+Member|सदस्य
+Editor|संपादक
+Request|अनुरोध
+View public page|सार्वजनिक पेज देखें
+Read own profile|अपनी प्रोफ़ाइल देखें
+Edit article|लेख बदलें
+Local simulation with sample data only.|उदाहरण के डेटा पर आधारित सिमुलेशन।
+Simulated activity · Last 24 checks|सिमुलेशन · पिछली 24 जाँच
+Access decisions|अनुमति के नतीजे
+Allowed|स्वीकृत
+Denied|अस्वीकृत
+Run check|जाँच करें
+Clear log|लॉग हटाएँ
+03 / Technology|03 / तकनीक
+My tech stack|मेरी तकनीकें
+All|सभी
+APIs & security|API और सुरक्षा
+Data|डेटा
+Delivery|डिप्लॉयमेंट
+Select a tool to see how it fits into my work.|मेरे काम में उपयोग जानने के लिए कोई टूल चुनें।
+04 / Experience & education|04 / अनुभव और शिक्षा
+Experience & education|अनुभव और शिक्षा
+ML intern · ISEA Project, MeitY|ML इंटर्न · ISEA प्रोजेक्ट, MeitY
+Trained a multiclass classifier with over 90% accuracy. Compared F1 and ROC-AUC, applied PCA and addressed class imbalance with SMOTE-ENN.|90% से अधिक सटीकता वाला मल्टीक्लास मॉडल बनाया। F1 और ROC-AUC की तुलना की, PCA और SMOTE-ENN का उपयोग किया।
+Cybersecurity intern · Cyber Gyan · C-DAC Noida|साइबर सुरक्षा इंटर्न · साइबर ज्ञान · C-DAC नोएडा
+Completed virtual training in ethical hacking, penetration testing and vulnerability assessment through the Cyber Gyan project.|साइबर ज्ञान प्रोजेक्ट में एथिकल हैकिंग, पेनिट्रेशन टेस्टिंग और सुरक्षा कमज़ोरियों के मूल्यांकन का प्रशिक्षण लिया।
+AI & academic awards|AI और शैक्षणिक उपलब्धियाँ
+Qualifications & certifications|योग्यता और प्रमाणपत्र
+Tools I use|मेरे टूल्स
+Public activity|सार्वजनिक गतिविधि
+Recently pushed projects|हाल में अपडेट किए गए प्रोजेक्ट
+View repositories|रिपॉज़िटरी देखें
+Refreshed daily from public GitHub data.|GitHub के सार्वजनिक डेटा से रोज़ अपडेट होता है।
+06 / Portfolio assistant|06 / पोर्टफोलियो असिस्टेंट
+Ask about Harshit.|हर्षित के बारे में पूछें।
+Explore my projects, experience and education in English, Hindi or Hinglish. This assistant searches curated CV answers locally. Your chat stays in this tab.|मेरे प्रोजेक्ट, अनुभव और शिक्षा के बारे में हिंदी, अंग्रेज़ी या हिंग्लिश में पूछें। जवाब CV के आधार पर इसी टैब में खोजे जाते हैं।
+AI projects|AI प्रोजेक्ट
+How does RAG work?|RAG कैसे काम करता है?
+Cybersecurity|साइबर सुरक्षा
+ML internship|ML इंटर्नशिप
+Skills|कौशल
+Contact|संपर्क
+Clear chat|चैट हटाएँ
+Send ↑|भेजें ↑
+✦ Ask CV|✦ CV से पूछें
+Back to top ↑|ऊपर जाएँ ↑
+Recruiter|भर्ती सारांश
+Full site|पूरी साइट
+Recruiter view · Noida, India|भर्ती सारांश · नोएडा, भारत
+Early-career engineer with machine learning and cybersecurity internships. I build bilingual retrieval systems and computer vision applications, from model evaluation to API deployment.|मैंने मशीन लर्निंग और साइबर सुरक्षा में इंटर्नशिप की है। मैं मॉडल मूल्यांकन से लेकर API डिप्लॉयमेंट तक सर्च और विज़न ऐप बनाता हूँ।
+Built a Hindi and English assistant using ChromaDB and Sentence Transformers. Added model fallback, JWT authentication and 235 automated tests.|ChromaDB और Sentence Transformers से हिंदी और अंग्रेज़ी असिस्टेंट बनाया। JWT, मॉडल फ़ॉलबैक और 235 ऑटोमेटेड टेस्ट जोड़े।
+Connected YOLOv8 and DeepSORT to FastAPI. Tracks retain IDs across frames, and line crossings appear in CSV logs and live counts.|YOLOv8 और DeepSORT को FastAPI से जोड़ा। लाइन पार करने पर आँकड़े CSV और लाइव काउंट में दर्ज होते हैं।
+Download résumé|रिज़्यूमे डाउनलोड करें
+Copy email|ईमेल कॉपी करें
+Copy recruiter link|भर्ती लिंक कॉपी करें
+Print summary|सारांश प्रिंट करें
+Internships|इंटर्नशिप
+Qualifications|योग्यता
+Open live demo →|लाइव डेमो खोलें →
+Review source →|सोर्स कोड देखें →
+Machine learning / Live inference|मशीन लर्निंग / लाइव अनुमान
+Classify an iris flower|आइरिस का प्रकार पहचानें
+Adjust four measurements to run a trained logistic regression model in your browser. The inputs stay on this device.|चार माप बदलकर इसी ब्राउज़र में प्रशिक्षित मॉडल चलाएँ। आपके इनपुट बाहर नहीं जाते।
+Sepal length|बाह्यदल की लंबाई
+Sepal width|बाह्यदल की चौड़ाई
+Petal length|पंखुड़ी की लंबाई
+Petal width|पंखुड़ी की चौड़ाई
+Model prediction|मॉडल का अनुमान
+Confidence scores are estimates. Unusual measurements may produce unreliable results.|मॉडल के अनुमान में गलती हो सकती है, खासकर नए प्रकार के माप पर।
+How was it tested?|टेस्ट कैसे किया गया?
+Trained on 120 examples from the scikit-learn Iris dataset. On a separate test set, 29 of 30 predictions were correct. One versicolor was classified as virginica.|मॉडल को Iris डेटासेट के 120 उदाहरणों पर प्रशिक्षित किया। अलग रखे गए 30 उदाहरणों में 29 सही रहे। एक versicolor को virginica बताया गया।
+From my résumé|मेरे CV से
+Education & certifications|शिक्षा और प्रमाणपत्र
+View qualifications in the résumé →|रिज़्यूमे में योग्यताएँ देखें →
+Public work / GitHub|सार्वजनिक काम / GitHub
+Project explorer|प्रोजेक्ट खोजें
+All languages|सभी भाषाएँ
+Recent activity|हाल की गतिविधि
+Most stars|सबसे अधिक स्टार
+Name|नाम
+View all on GitHub →|GitHub पर सब देखें →
+Quick navigation / Ctrl + K|त्वरित नेविगेशन / Ctrl + K
+Portfolio terminal|पोर्टफोलियो टर्मिनल
+Run|चलाएँ
+Let’s discuss a role.|काम के बारे में बात करें।
+For AI, machine learning and Python opportunities, send the role, team and location.|AI, ML और Python से संबंधित अवसरों के लिए भूमिका, टीम और स्थान साझा करें।
+Message on LinkedIn|LinkedIn पर संदेश भेजें
+Download résumé ↓|रिज़्यूमे डाउनलोड करें ↓
+Install this portfolio|पोर्टफोलियो इंस्टॉल करें
+Choose Install app or Add to Home Screen in your browser. On iPhone use Share, then Add to Home Screen.|ब्राउज़र में Install app या Add to Home Screen चुनें। iPhone पर Share से Add to Home Screen चुनें।
+This visit · Local statistics|इस विज़िट के स्थानीय आँकड़े
+Counts stay in this tab and are not sent to an analytics service.|गिनती केवल इस टैब में रहती है। किसी एनालिटिक्स सेवा को नहीं भेजी जाती।
+Jump to|यहाँ जाएँ
+Overview|परिचय
+Recruiter summary|भर्ती सारांश
+ML playground|ML प्रयोगशाला
+Security lab|सुरक्षा लैब
+Certifications|प्रमाणपत्र
+Terminal|टर्मिनल
+Interview assistant|इंटरव्यू असिस्टेंट
+Interview questions|इंटरव्यू के सवाल
+Why hire Harshit?|हर्षित को क्यों चुनें?
+Project trade-offs|प्रोजेक्ट के तकनीकी निर्णय
+Best role fit|उपयुक्त नौकरी
+Architecture · Select a stage|आर्किटेक्चर · एक चरण चुनें
+Question|सवाल
+Search|खोज
+Generate|उत्तर
+Frame|फ्रेम
+Detect|पहचान
+Track|ट्रैक
+Count|गिनती
+Start with a question in English or Hindi.|अंग्रेज़ी या हिंदी में सवाल पूछें।
+Sentence Transformers creates a query embedding. ChromaDB returns relevant passages.|Sentence Transformers सवाल को एम्बेडिंग में बदलता है। ChromaDB संबंधित अंश खोजता है।
+The language model uses the selected context to answer. A second provider is available as a fallback.|भाषा मॉडल चुने हुए संदर्भ से उत्तर देता है। ज़रूरत पर दूसरे मॉडल का विकल्प है।
+Read a frame from the input video with OpenCV.|OpenCV से वीडियो का एक फ्रेम पढ़ें।
+YOLOv8 finds objects in this frame.|YOLOv8 फ्रेम में वस्तुओं को पहचानता है।
+DeepSORT links detections across frames using persistent IDs.|DeepSORT अलग-अलग फ्रेम में एक ही ID से वस्तु को ट्रैक करता है।
+A crossing creates an event for CSV logging and the FastAPI dashboard.|रेखा पार करने पर CSV और FastAPI डैशबोर्ड के लिए इवेंट बनता है।
+All projects|सभी प्रोजेक्ट
+Denied. Only editors can change an article.|अस्वीकृत। सिर्फ संपादक लेख बदल सकते हैं।
+Allowed. Only editors can change an article.|स्वीकृत। सिर्फ संपादक लेख बदल सकते हैं।
+Allowed. Public pages are open to everyone.|स्वीकृत। सार्वजनिक पेज सभी के लिए खुले हैं।
+Allowed. A signed-in member or editor can read their own profile.|स्वीकृत। सदस्य और संपादक अपनी प्रोफ़ाइल पढ़ सकते हैं।
+Denied. A signed-in member or editor can read their own profile.|अस्वीकृत। केवल सदस्य और संपादक अपनी प्रोफ़ाइल पढ़ सकते हैं।`.split('\n').map(x=>x.split('|')));
+const originals=new WeakMap();
+function translate(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode()){
+ if(node.parentElement.closest('script,style,svg,#answer,#logOut,#shortcuts,#repoGrid,#choices,#language'))continue;
+ let k=node.nodeValue.trim();if(!k)continue;
+ if(Object.hasOwn(tr,k))originals.set(node,k);
+ let original=originals.get(node);if(!original||k!==original&&k!==tr[original])continue;
+ let result=isHi()?tr[original]:original;if(result!==k)node.nodeValue=node.nodeValue.replace(k,result)
+ }
+}
+function language(h){document.documentElement.lang=h?'hi':'en';el('language').textContent=h?'English':'हिंदी';el('language').lang=h?'en':'hi';el('repoQ').placeholder=T('Search projects','प्रोजेक्ट खोजें');el('queryNav').placeholder=T('Find a section','अनुभाग खोजें');localStorage.setItem('hsj-lang',h?'hi':'en');translate();if(projects.length)show();report()}
+el('language').onclick=()=>language(!isHi());document.addEventListener('click',()=>{if(isHi())requestAnimationFrame(translate)});document.addEventListener('change',()=>{if(isHi())translate()});
+brief(new URLSearchParams(location.search).get('view')==='recruiter',false);language(localStorage.getItem('hsj-lang')==='hi');
+})();
+
 </script></body></html>
