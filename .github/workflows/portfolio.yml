@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m pip install pillow reportlab
+      - run: python3 -m pip install pillow playwright
+      - run: python3 -m playwright install chromium --only-shell
       - name: Check scripts and links, render assets and read public activity
         shell: python
         env:
@@ -25,9 +26,6 @@ jobs:
           import json, os, re, subprocess, urllib.request as http
           from pathlib import Path
           from PIL import Image,ImageDraw,ImageFont
-          from reportlab.pdfgen import canvas
-          from reportlab.lib.utils import simpleSplit
-          from reportlab.lib.colors import HexColor
           from xml.etree import ElementTree
           out=Path('public'); out.mkdir(exist_ok=True)
           html=Path('index.html').read_text()
@@ -64,41 +62,10 @@ jobs:
                   frames.append(im)
               frames[0].save(out/(demo+'.gif'),save_all=True,append_images=frames[1:],loop=0,duration=85,optimize=False)
               assert Image.open(out/(demo+'.gif')).n_frames>=30
-          pdf=canvas.Canvas(str(out/'Harshit-Singh-Jadon.pdf'),pagesize=(595,842));pdf.setTitle('Harshit Singh Jadon | AI and ML Engineer');pdf.setAuthor('Harshit Singh Jadon')
-          pdf.setFillColor(HexColor(navy));pdf.rect(0,712,595,130,fill=1,stroke=0)
-          def label(x,y,value,size,clr,face='Helvetica'):
-              pdf.setFont(face,size);pdf.setFillColor(HexColor(clr));pdf.drawString(x,y,value)
-          label(40,789,'Harshit Singh Jadon',28,white,'Helvetica-Bold');label(40,760,'AI ENGINEER    /    MACHINE LEARNING ENGINEER',12,teal,'Helvetica-Bold')
-          for x,l,url in [(40,'Portfolio','https://jadon0509.github.io/'),(136,'GitHub','https://github.com/Jadon0509'),(225,'LinkedIn','https://www.linkedin.com/in/harshit-singh-jadon')]:
-              label(x,732,l,11,white);pdf.linkURL(url,(x,729,x+70,746))
-          y=678
-          for title,lines in [
-          ('Selected projects',[
-          'Swasthya Saathi  /  Bilingual health information assistant',
-          'Built and deployed a Hindi and English RAG application with Flask and PostgreSQL. Indexed a knowledge base of 2,000+ conditions with Sentence Transformers and ChromaDB. Added Gemini and Groq fallback, JWT authentication and a GitHub Actions pipeline with 235 automated tests.',
-          'Real-time multi-object tracking and analytics',
-          'Combined YOLOv8 and DeepSORT to preserve object identities across frames. Logged line crossings to CSV, served live counts via FastAPI and added text-driven YOLO-World detection.']),
-          ('Experience',[
-          'ML intern  /  ISEA Project, MeitY                                   Dec 2024 - Feb 2025',
-          'Built a multiclass classifier with over 90% accuracy. Compared F1 and ROC-AUC, applied PCA and used SMOTE-ENN to address class imbalance.',
-          'Cyber Gyan intern  /  C-DAC Noida                                May 2024 - Jun 2024',
-          'Completed training in cybersecurity fundamentals and vulnerability assessment.']),
-          ('Technical skills',[
-          'Python, SQL, PyTorch, TensorFlow, scikit-learn, pandas, NumPy, OpenCV, LangChain, LangGraph, ChromaDB, Flask, FastAPI, Django, PostgreSQL, Docker, AWS, pytest and GitHub Actions.']),
-          ('Education and certifications',[
-          'PG Certificate in Artificial Intelligence, C-DAC Noida (2026)  /  84.62%',
-          'MCA (2023-25)  /  Silver Medallist, 8.76 CGPA       BCA (2020-23)  /  72.6%',
-          'UGC-NET, Computer Science and Applications (Dec 2025)  /  Qualified for PhD admission',
-          'Google IT Automation with Python  /  Oracle Certified Foundations Associate'])]:
-              label(40,y,title,15,'#006754','Helvetica-Bold');y-=24
-              for j,s in enumerate(lines):
-                  face='Helvetica-Bold' if j%2==0 and title in ('Selected projects','Experience') else 'Helvetica'
-                  for row in simpleSplit(s,face,11,515):
-                      label(40,y,row,11,navy,face);y-=15
-                  y-=6
-              y-=12
-          assert y>0,y
-          pdf.save()
+          import hashlib
+          resume=Path('Harshit_Singh_Jadon_Resume.pdf').read_bytes()
+          assert hashlib.sha256(resume).hexdigest() == '80501a18c2b7f452d97031799e7d2645b9817c9d78a8b9f85b88ffd272529895'
+          (out/'Harshit-Singh-Jadon.pdf').write_bytes(resume)
           def github(path,data=None):
               request=http.Request('https://api.github.com/'+path,data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'HSJ-Portfolio'})
               with http.urlopen(request,timeout=25) as r: return json.load(r)
@@ -122,6 +89,26 @@ jobs:
           svg.append('</svg>');snake=''.join(svg);ElementTree.fromstring(snake);(out/'snake.svg').write_text(snake)
           assert all((out/f).stat().st_size>200 for f in ['index.html','snake.svg','retrieval.gif','tracking.gif','Harshit-Singh-Jadon.pdf'])
           
+      - name: Check responsive layouts and portfolio controls
+        shell: python
+        run: |
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width in (360,768,1440):
+                  page=browser.new_page(viewport={'width':width,'height':900}, reduced_motion='reduce')
+                  page.route('https://**/*',lambda route: route.abort())
+                  page.goto(Path('public/index.html').resolve().as_uri())
+                  assert page.locator('h1').count()==1
+                  page.locator('#theme').click()
+                  page.locator('#question').fill('YOLO')
+                  page.locator('#question').press('Enter')
+                  page.wait_for_function("document.querySelector('#answer').innerText.includes('DeepSORT')",timeout=10000)
+                  if page.locator('#robot').count():
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                  page.close()
+              browser.close()
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
