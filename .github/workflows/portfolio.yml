@@ -1,0 +1,139 @@
+name: Portfolio quality and deployment
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '42 2 * * *'
+  workflow_dispatch:
+concurrency: portfolio-pages
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install pillow reportlab
+      - name: Check scripts and links, render assets and read public activity
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, re, subprocess, urllib.request as http
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageFont
+          from reportlab.pdfgen import canvas
+          from reportlab.lib.utils import simpleSplit
+          from reportlab.lib.colors import HexColor
+          from xml.etree import ElementTree
+          out=Path('public'); out.mkdir(exist_ok=True)
+          html=Path('index.html').read_text()
+          ids=re.findall(r' id="([^"]+)"',html)
+          assert len(set(ids))==len(ids) and set(re.findall(r'href="#([^"]+)"',html))<=set(ids)
+          assert 'mailto:' not in html and 'tel:' not in html
+          for script in re.findall(r'<script>(.*?)</script>',html,re.S):
+              subprocess.run(['node','--check'],input=script,text=True,check=True)
+          (out/'index.html').write_text(html)
+          navy='#091822';teal='#6af4cb';blue='#88baff';white='#f1fafa'
+          font=ImageFont.truetype('DejaVuSans.ttf',19)
+          for demo in ['tracking','retrieval']:
+              frames=[]
+              for i in range(48):
+                  im=Image.new('RGB',(600,198),navy);d=ImageDraw.Draw(im)
+                  if demo=='tracking':
+                      d.line((300,40,300,190),teal,3)
+                      count=0
+                      for j,end in enumerate([.35,.66,.9]):
+                          x=36+528*end*min(1,i/40);y=63+47*j
+                          count+=x>=300
+                          d.line((36,y,x,y),'#345461',3)
+                          d.rounded_rectangle((x-23,y-16,x+23,y+16),6,fill=teal if x>=300 else blue)
+                          d.text((x,y),'0'+str(j+1),fill=navy,font=font,anchor='mm')
+                      d.text((20,10),'TRACKS    /    '+str(count)+' crossed',font=font,fill=white)
+                  else:
+                      d.text((20,12),'RETRIEVAL    /    query to answer',font=font,fill=white)
+                      d.line((66,104,534,104),'#355864',4)
+                      for j,label in enumerate(['Query','Search','Context','Answer']):
+                          x=66+156*j
+                          d.ellipse((x-13,91,x+13,117),fill=teal if i>=j*13 else '#365967')
+                          d.text((x,153),label,anchor='mm',font=font,fill=white)
+                      x=66+min(i,39)*12;d.ellipse((x-6,98,x+6,110),fill=white)
+                  frames.append(im)
+              frames[0].save(out/(demo+'.gif'),save_all=True,append_images=frames[1:],loop=0,duration=85,optimize=False)
+              assert Image.open(out/(demo+'.gif')).n_frames>=30
+          pdf=canvas.Canvas(str(out/'Harshit-Singh-Jadon.pdf'),pagesize=(595,842));pdf.setTitle('Harshit Singh Jadon | AI and ML Engineer');pdf.setAuthor('Harshit Singh Jadon')
+          pdf.setFillColor(HexColor(navy));pdf.rect(0,712,595,130,fill=1,stroke=0)
+          def label(x,y,value,size,clr,face='Helvetica'):
+              pdf.setFont(face,size);pdf.setFillColor(HexColor(clr));pdf.drawString(x,y,value)
+          label(40,789,'Harshit Singh Jadon',28,white,'Helvetica-Bold');label(40,760,'AI ENGINEER    /    MACHINE LEARNING ENGINEER',12,teal,'Helvetica-Bold')
+          for x,l,url in [(40,'Portfolio','https://jadon0509.github.io/'),(136,'GitHub','https://github.com/Jadon0509'),(225,'LinkedIn','https://www.linkedin.com/in/harshit-singh-jadon')]:
+              label(x,732,l,11,white);pdf.linkURL(url,(x,729,x+70,746))
+          y=678
+          for title,lines in [
+          ('Selected projects',[
+          'Swasthya Saathi  /  Bilingual health information assistant',
+          'Built and deployed a Hindi and English RAG application with Flask and PostgreSQL. Indexed a knowledge base of 2,000+ conditions with Sentence Transformers and ChromaDB. Added Gemini and Groq fallback, JWT authentication and a GitHub Actions pipeline with 235 automated tests.',
+          'Real-time multi-object tracking and analytics',
+          'Combined YOLOv8 and DeepSORT to preserve object identities across frames. Logged line crossings to CSV, served live counts via FastAPI and added text-driven YOLO-World detection.']),
+          ('Experience',[
+          'ML intern  /  ISEA Project, MeitY                                   Dec 2024 - Feb 2025',
+          'Built a multiclass classifier with over 90% accuracy. Compared F1 and ROC-AUC, applied PCA and used SMOTE-ENN to address class imbalance.',
+          'Cyber Gyan intern  /  C-DAC Noida                                May 2024 - Jun 2024',
+          'Completed training in cybersecurity fundamentals and vulnerability assessment.']),
+          ('Technical skills',[
+          'Python, SQL, PyTorch, TensorFlow, scikit-learn, pandas, NumPy, OpenCV, LangChain, LangGraph, ChromaDB, Flask, FastAPI, Django, PostgreSQL, Docker, AWS, pytest and GitHub Actions.']),
+          ('Education and certifications',[
+          'PG Certificate in Artificial Intelligence, C-DAC Noida (2026)  /  84.62%',
+          'MCA (2023-25)  /  Silver Medallist, 8.76 CGPA       BCA (2020-23)  /  72.6%',
+          'UGC-NET, Computer Science and Applications (Dec 2025)  /  Qualified for PhD admission',
+          'Google IT Automation with Python  /  Oracle Certified Foundations Associate'])]:
+              label(40,y,title,15,'#006754','Helvetica-Bold');y-=24
+              for j,s in enumerate(lines):
+                  face='Helvetica-Bold' if j%2==0 and title in ('Selected projects','Experience') else 'Helvetica'
+                  for row in simpleSplit(s,face,11,515):
+                      label(40,y,row,11,navy,face);y-=15
+                  y-=6
+              y-=12
+          assert y>0,y
+          pdf.save()
+          def github(path,data=None):
+              request=http.Request('https://api.github.com/'+path,data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'HSJ-Portfolio'})
+              with http.urlopen(request,timeout=25) as r: return json.load(r)
+          repos=github('users/Jadon0509/repos?sort=pushed&per_page=100&type=owner')
+          recent=[[r['name'],r['pushed_at'][:10]] for r in repos if not r['private'] and not r['fork'] and r['name'].lower() not in ['jadon0509','jadon0509.github.io']][:4]
+          assert recent
+          (out/'recent.json').write_text(json.dumps(recent))
+          query='{user(login:"Jadon0509"){contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount weekday}}}}}}'
+          weeks=github('graphql',json.dumps({'query':query}).encode())['data']['user']['contributionsCollection']['contributionCalendar']['weeks'][-40:]
+          svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="230" viewBox="0 0 1000 230"><title>Forty weeks of GitHub contributions</title><rect width="1000" height="230" rx="20" fill="#0b1322"/><text x="35" y="35" font-size="17" font-family="monospace" fill="#82f5ca">CONTRIBUTIONS  /  40 WEEKS</text><style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>']
+          path=[]
+          for i,w in enumerate(weeks):
+              x=39+23.6*i
+              for d in w['contributionDays']:
+                  y=52+d['weekday']*23;n=d['contributionCount'];c=['#25364b','#197969','#30b399','#65edc5','#baffe2'][min(n,4)]
+                  svg.append(f'<rect x="{x}" y="{y}" width="18" height="18" rx="4" fill="{c}"/>')
+              for j in (range(7) if i%2==0 else reversed(range(7))): path.append(f'{x+9},{61+j*23}')
+          route='M'+' L'.join(path)+' Z'
+          for k in range(7):
+              svg.append(f'<circle class="snake" r="{8-k*.65}" fill="{white if k==0 else blue}"><animateMotion dur="38s" begin="{k*.12-4}s" repeatCount="indefinite" path="{route}"/></circle>')
+          svg.append('</svg>');snake=''.join(svg);ElementTree.fromstring(snake);(out/'snake.svg').write_text(snake)
+          assert all((out/f).stat().st_size>200 for f in ['index.html','snake.svg','retrieval.gif','tracking.gif','Harshit-Singh-Jadon.pdf'])
+          
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
