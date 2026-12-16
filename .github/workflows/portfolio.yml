@@ -89,6 +89,47 @@ jobs:
           svg.append('</svg>');snake=''.join(svg);ElementTree.fromstring(snake);(out/'snake.svg').write_text(snake)
           assert all((out/f).stat().st_size>200 for f in ['index.html','snake.svg','retrieval.gif','tracking.gif','Harshit-Singh-Jadon.pdf'])
           
+          import datetime
+          public_rows=[dict(name=r['name'],language=r['language'] or 'Other',description=(r['description'] or '')[:300],date=r['pushed_at'][:10],stars=r['stargazers_count']) for r in repos if not r['private'] and not r['fork'] and r['name'].lower() not in ['jadon0509','jadon0509.github.io']]
+          (out/'projects.json').write_text(json.dumps(public_rows))
+          for size in [192,512]:
+              icon=Image.new('RGB',(size,size),'#070b1b')
+              d=ImageDraw.Draw(icon)
+              d.rounded_rectangle((size*.1,size*.1,size*.9,size*.9),size*.18,fill='#172859',outline='#76e5ff',width=size//45)
+              d.text((size/2,size/2),'HSJ',anchor='mm',fill='#daf7ff',font=ImageFont.truetype('DejaVuSans-Bold.ttf',int(size*.25)))
+              icon.save(out/f'icon-{size}.png')
+          manifest={'id':'/','name':'Harshit Singh Jadon | AI and Cybersecurity','short_name':'Harshit Jadon','start_url':'/','scope':'/','display':'standalone','theme_color':'#080c1d','background_color':'#080c1d','icons':[{'src':f'icon-{s}.png','sizes':f'{s}x{s}','type':'image/png'} for s in [192,512]]}
+          (out/'manifest.webmanifest').write_text(json.dumps(manifest))
+          card=Image.new('RGB',(1200,630),'#070b1c')
+          d=ImageDraw.Draw(card)
+          import math
+          for i in range(40):
+              for j in range(21):
+                  d.point((i*30+8,j*30+9),fill='#5360a1')
+          for r in range(8,0,-1):
+              box=(949-r*28,311-r*28,949+r*28,311+r*28)
+              d.ellipse(box,outline='#344a93',width=2)
+              for k in range(10):
+                  a=k*.628+r*.46
+                  x=949+math.cos(a)*r*28;y=311+math.sin(a)*r*28
+                  d.ellipse((x-5,y-5,x+5,y+5),fill=['#58eaff','#aa83fa'][k%2])
+          card.paste(icon.resize((168,168)),(865,227))
+          for y,s,txt,color in [(83,22,'AI ENGINEERING    /    CYBERSECURITY','#63eaff'),(170,100,'Harshit','#f3f6ff'),(274,92,'Singh Jadon','#9bbcff'),(433,27,'Machine learning   •   RAG   •   Secure APIs','#d9e0ff'),(525,22,'jadon0509.github.io','#9ef4ff')]:
+              d.text((65,y),txt,fill=color,font=ImageFont.truetype('DejaVuSans-Bold.ttf',s))
+          card.save(out/'share.png')
+          version=hashlib.sha256((html+json.dumps(public_rows)+snake).encode()).hexdigest()[:16]
+          sw="""const version='hsj-VERSION';
+          const files=['/','/index.html','/manifest.webmanifest','/projects.json','/recent.json','/icon-192.png','/icon-512.png','/snake.svg','/retrieval.gif','/Harshit-Singh-Jadon.pdf'];
+          self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
+          self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hsj-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+          self.addEventListener('fetch',event=>{
+           const req=event.request,url=new URL(req.url);
+           if(req.method!=='GET'||url.origin!==location.origin||!files.includes(url.pathname)||req.headers.has('range'))return;
+           event.respondWith(fetch(req).then(res=>res.ok?res:Promise.reject()).catch(async()=>await caches.match(url.pathname)||Response.error()))
+          });"""
+          (out/'sw.js').write_text(sw.replace('VERSION',version))
+          (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://jadon0509.github.io/sitemap.xml\n')
+          (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jadon0509.github.io/</loc></url></urlset>')
       - name: Check responsive layouts and portfolio controls
         shell: python
         run: |
@@ -107,6 +148,20 @@ jobs:
                   page.wait_for_function("document.querySelector('#answer').innerText.includes('DeepSORT')",timeout=10000)
                   if page.locator('#robot').count():
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                  if page.locator('#recruiter').count():
+                      page.locator('#recruiter').click()
+                      assert page.locator('#brief').is_visible()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      page.locator('#recruiter').click()
+                      page.locator('#language').click()
+                      assert page.locator('html').get_attribute('lang')=='hi'
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      page.locator('#language').click()
+                      page.locator('#sample0').click()
+                      assert 'Setosa' in page.locator('#prediction').inner_text()
+                      page.keyboard.press('Control+k')
+                      assert page.locator('#palette').is_visible()
+                      page.keyboard.press('Escape')
                   page.close()
               browser.close()
       - uses: actions/upload-pages-artifact@v3
