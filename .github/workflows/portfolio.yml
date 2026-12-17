@@ -92,7 +92,39 @@ jobs:
           assert all((out/f).stat().st_size>200 for f in ['index.html','snake.svg','retrieval.gif','tracking.gif','Harshit-Singh-Jadon.pdf'])
           
           import datetime
-          public_rows=[dict(name=r['name'],language=r['language'] or 'Other',description=(r['description'] or '')[:300],date=r['pushed_at'][:10],stars=r['stargazers_count']) for r in repos if not r['private'] and not r['fork'] and r['name'].lower() not in ['jadon0509','jadon0509.github.io']]
+          public_rows=[dict(name=r['name'],language=r['language'] or 'Other',description=(r['description'] or '')[:300],date=r['pushed_at'][:10],stars=r['stargazers_count']) for r in repos if not r['private']]
+          from datetime import datetime,timezone
+          from concurrent.futures import ThreadPoolExecutor
+          def inspect_actions(row):
+              repo=row['name']
+              base='repos/Jadon0509/'+repo+'/actions/'
+              def read(path):
+                  try: return github(base+path)
+                  except Exception:
+                      req=http.Request('https://api.github.com/'+base+path,headers={'User-Agent':'Portfolio-public-actions'})
+                      with http.urlopen(req,timeout=8) as res:return json.load(res)
+              try:
+                  flows=read('workflows?per_page=100')['workflows']
+                  if not flows:return [],False
+                  try:runs=read('runs?per_page=60')['workflow_runs']
+                  except Exception:runs=[]
+                  rows=[]
+                  for flow in flows:
+                      run=next((r for r in runs if r['workflow_id']==flow['id']),{})
+                      status=run.get('conclusion') or run.get('status') or flow['state']
+                      rows.append([repo,flow['path'].split('/')[-1],flow['name'],status,run.get('updated_at',flow['updated_at'])[:10]])
+                  return rows,False
+              except Exception:
+                  return [],True
+          rows=[];missing=[]
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              for item,(found,failed) in zip(public_rows,pool.map(inspect_actions,public_rows)):
+                  rows.extend(found)
+                  if failed:missing.append(item['name'])
+          stamp=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')
+          workflows=json.dumps(dict(asof=stamp,rows=rows,missing=missing))
+          (out/'workflows.json').write_text(workflows)
+          print(len(public_rows),'repositories',len(rows),'workflows. Unavailable:',missing)
           (out/'projects.json').write_text(json.dumps(public_rows))
           for size in [192,512]:
               icon=Image.new('RGB',(size,size),'#070b1b')
@@ -119,9 +151,9 @@ jobs:
           for y,s,txt,color in [(83,22,'AI ENGINEERING    /    CYBERSECURITY','#63eaff'),(170,100,'Harshit','#f3f6ff'),(274,92,'Singh Jadon','#9bbcff'),(433,27,'Machine learning   •   RAG   •   Secure APIs','#d9e0ff'),(525,22,'jadon0509.github.io','#9ef4ff')]:
               d.text((65,y),txt,fill=color,font=ImageFont.truetype('DejaVuSans-Bold.ttf',s))
           card.save(out/'share.png')
-          version=hashlib.sha256((html+hashlib.sha256(resume).hexdigest()+json.dumps(public_rows)+snake).encode()).hexdigest()[:16]
+          version=hashlib.sha256((html+hashlib.sha256(resume).hexdigest()+json.dumps(public_rows)+workflows+snake).encode()).hexdigest()[:16]
           sw="""const version='hsj-VERSION';
-          const files=['/','/index.html','/manifest.webmanifest','/projects.json','/recent.json','/icon-192.png','/icon-512.png','/snake.svg','/retrieval.gif','/Harshit-Singh-Jadon.pdf'];
+          const files=['/','/index.html','/manifest.webmanifest','/projects.json','/workflows.json','/recent.json','/icon-192.png','/icon-512.png','/snake.svg','/retrieval.gif','/Harshit-Singh-Jadon.pdf'];
           self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
           self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hsj-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
           self.addEventListener('fetch',event=>{
@@ -144,8 +176,13 @@ jobs:
                   page.route('https://**/*',lambda route: route.abort())
                   page.goto(Path('public/index.html').resolve().as_uri())
                   assert page.locator('h1').count()==1
+                  assert page.locator('.portrait img').evaluate('img=>img.naturalWidth > 0')
                   page.locator('#switchViz').click()
+                  assert not page.locator('.portrait').is_visible()
                   page.locator('#switchViz').click()
+                  assert page.locator('.portrait').is_visible()
+                  page.locator('#stepFlow').click()
+                  assert page.locator('#flowName').inner_text()=='Vision'
                   page.locator('#findSkill').fill('DeepSORT')
                   page.locator('#tools button').click(timeout=4000)
                   assert 'Tracking source' in page.locator('#explain').inner_text()
