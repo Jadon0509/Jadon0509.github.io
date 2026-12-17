@@ -29,7 +29,7 @@ jobs:
           from xml.etree import ElementTree
           out=Path('public'); out.mkdir(exist_ok=True)
           html=Path('index.html').read_text()
-          linkedin='https://www.linkedin.com/in/harshit-singh-jadon-3132b3226'
+          linkedin='https://www.linkedin.com/in/jadon-harshit-singh'
           assert html.count(linkedin)>=6 and 'linkedin.com/in/' not in html.replace(linkedin,'')
           ids=re.findall(r' id="([^"]+)"',html)
           assert len(set(ids))==len(ids) and set(re.findall(r'href="#([^"]+)"',html))<=set(ids)
@@ -66,7 +66,7 @@ jobs:
               assert Image.open(out/(demo+'.gif')).n_frames>=30
           import hashlib
           resume=Path('Harshit_Singh_Jadon_Resume.pdf').read_bytes()
-          assert hashlib.sha256(resume).hexdigest() == '13c7ec0bad6bf95da2878fbc843553819b12d51372b87269f1043963345308cd'
+          assert hashlib.sha256(resume).hexdigest() == '73d1bac9bab2cf9a2bcb9f351b28cc99d375a34b62e129deec36058bbb11d6ed'
           (out/'Harshit-Singh-Jadon.pdf').write_bytes(resume)
           def github(path,data=None):
               request=http.Request('https://api.github.com/'+path,data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'HSJ-Portfolio'})
