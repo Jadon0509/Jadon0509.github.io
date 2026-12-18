@@ -96,12 +96,18 @@ return (t,x,y,pose,day,progress)=>{
  for(let e of eyes)e.scale.y=1-.95*Math.pow(Math.max(0,Math.cos(t*1.64+2)),210)
  for(let p of pupils){p.position.x=x*.039;p.position.y=-y*.018}
  for(let {shoulder,elbow,palm,s} of arms){
- let v=s===-1?a:0
+ let v=s===(point?1:-1)?a:0
  shoulder.rotation.z=s*(.25+1.03*v)
  shoulder.rotation.x=.28+.11*v
  elbow.rotation.x=1.23*(1-v)+.18+.05*Math.sin(t*5+s)
  elbow.rotation.z=s*(-.6+v*(2.62+.24*Math.sin(t*5)))
  palm.rotation.z=s*v*.32*Math.sin(5*t);palm.rotation.y=s*.36
+ if(point&&s===1){
+ shoulder.rotation.z=.94;shoulder.rotation.x=.19
+ elbow.rotation.z=1.34;elbow.rotation.x=.31
+ palm.rotation.z=-.38;palm.rotation.y=.67
+ }
+ for(let i=1;i<=4;i++)palm.children[i].scale.y=point&&s===1?(i===1?.17:.055):.122-.018*Math.abs(i-2.5)
  }
  lid.rotation.x=-.21-1.28*(1-progress);halo.rotation.z=t*.17
  key.intensity=day?2.43:2.03;camera.position.z=7.5+(1-progress)*1.25+.46*a
